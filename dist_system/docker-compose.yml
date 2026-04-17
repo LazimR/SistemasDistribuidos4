@@ -1,0 +1,27 @@
+services:
+  master:
+    build:
+      context: .
+      dockerfile: master/Dockerfile
+    container_name: master
+    ports:
+      - "8080:8080"
+    depends_on:
+      - slave_palavras
+      - slave_tamanho
+
+  slave_palavras:
+    build:
+      context: .
+      dockerfile: slave_palavras/Dockerfile
+    container_name: slave_palavras
+    ports:
+      - "8081:8081"
+
+  slave_tamanho:
+    build:
+      context: .
+      dockerfile: slave_tamanho/Dockerfile
+    container_name: slave_tamanho
+    ports:
+      - "8082:8082"
